@@ -1,0 +1,297 @@
+/* =============================================
+   TETRIS — style.css
+   Palette: deep space bg + neon tetromino colours
+   ============================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+/* ── Reset & base ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:        #0a0a12;
+  --surface:   #12121e;
+  --border:    #2a2a42;
+  --text:      #c8c8e8;
+  --text-dim:  #5a5a7a;
+  --accent:    #7c3aed;
+  --accent-hi: #a855f7;
+  --glow:      rgba(168, 85, 247, 0.35);
+
+  /* Tetromino colours */
+  --col-I:  #06b6d4;   /* cyan   */
+  --col-O:  #eab308;   /* yellow */
+  --col-T:  #a855f7;   /* purple */
+  --col-L:  #f97316;   /* orange */
+  --col-J:  #3b82f6;   /* blue   */
+  --col-S:  #22c55e;   /* green  */
+  --col-Z:  #ef4444;   /* red    */
+
+  --font: 'Press Start 2P', monospace;
+  --cell: 30px;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 10px;
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 24px 16px 48px;
+  /* subtle grid texture */
+  background-image:
+    linear-gradient(rgba(124,58,237,.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(124,58,237,.04) 1px, transparent 1px);
+  background-size: 30px 30px;
+}
+
+/* ── Wrapper ── */
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+  max-width: 660px;
+}
+
+/* ── Header ── */
+.site-header {
+  text-align: center;
+}
+
+.logo {
+  font-size: clamp(22px, 5vw, 36px);
+  letter-spacing: .18em;
+  color: #fff;
+  text-shadow:
+    0 0 8px  var(--accent-hi),
+    0 0 24px var(--accent),
+    0 0 60px var(--glow);
+}
+
+/* ── Layout ── */
+.game-layout {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  width: 100%;
+  justify-content: center;
+}
+
+/* ── Panels ── */
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 130px;
+  flex-shrink: 0;
+}
+
+.panel-right {
+  width: 140px;
+}
+
+.info-block {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.info-label {
+  font-size: 7px;
+  color: var(--text-dim);
+  letter-spacing: .12em;
+}
+
+.info-value {
+  font-size: 16px;
+  color: #fff;
+  letter-spacing: .06em;
+  text-shadow: 0 0 10px var(--accent-hi);
+  word-break: break-all;
+}
+
+/* ── Next / Hold canvases ── */
+#nextCanvas,
+#holdCanvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+}
+
+/* ── Controls hint ── */
+.controls-hint {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 10px 12px;
+}
+
+.hint-title {
+  font-size: 7px;
+  color: var(--text-dim);
+  letter-spacing: .12em;
+  margin-bottom: 10px;
+}
+
+.controls-hint ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.controls-hint li {
+  font-size: 7px;
+  color: var(--text-dim);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+  line-height: 1.6;
+}
+
+kbd {
+  display: inline-block;
+  background: var(--border);
+  color: var(--text);
+  border: 1px solid #3a3a5a;
+  border-bottom-width: 2px;
+  border-radius: 3px;
+  padding: 1px 4px;
+  font-family: var(--font);
+  font-size: 6px;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+/* ── Game area ── */
+.game-area {
+  position: relative;
+  flex-shrink: 0;
+}
+
+#gameCanvas {
+  display: block;
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 4px;
+  box-shadow:
+    0 0 0 1px var(--accent),
+    0 0 20px var(--glow),
+    inset 0 0 40px rgba(0,0,0,.6);
+  image-rendering: pixelated;
+}
+
+/* ── Overlay ── */
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(10, 10, 18, .88);
+  backdrop-filter: blur(2px);
+  border-radius: 4px;
+  transition: opacity .25s;
+}
+
+.overlay.hidden {
+  display: none;
+}
+
+.overlay-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  padding: 24px;
+  text-align: center;
+}
+
+.overlay-title {
+  font-size: 22px;
+  color: #fff;
+  text-shadow:
+    0 0 8px  var(--accent-hi),
+    0 0 28px var(--accent);
+  letter-spacing: .14em;
+}
+
+.overlay-sub {
+  font-size: 7px;
+  color: var(--text-dim);
+  line-height: 1.8;
+  max-width: 220px;
+}
+
+.overlay-score {
+  font-size: 11px;
+  color: var(--accent-hi);
+  text-shadow: 0 0 12px var(--glow);
+}
+
+.overlay-score.hidden { display: none; }
+
+.btn-start {
+  font-family: var(--font);
+  font-size: 9px;
+  letter-spacing: .1em;
+  color: #fff;
+  background: var(--accent);
+  border: none;
+  border-radius: 4px;
+  padding: 12px 28px;
+  cursor: pointer;
+  box-shadow: 0 0 16px var(--glow);
+  transition: background .15s, box-shadow .15s, transform .1s;
+}
+
+.btn-start:hover {
+  background: var(--accent-hi);
+  box-shadow: 0 0 28px var(--glow);
+  transform: scale(1.04);
+}
+
+.btn-start:active {
+  transform: scale(.97);
+}
+
+/* ── Utility ── */
+.hidden { display: none !important; }
+
+/* ── Responsive: stack on small screens ── */
+@media (max-width: 560px) {
+  .game-layout {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .panel, .panel-right {
+    flex-direction: row;
+    flex-wrap: wrap;
+    width: 300px;
+    gap: 10px;
+  }
+
+  .info-block {
+    flex: 1 1 120px;
+  }
+
+  .controls-hint {
+    width: 100%;
+  }
+}
+
+canvas {
+    transition: all 0.3s ease;
+}

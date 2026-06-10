@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ТЕТРИС</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="wrapper">
+    <header class="site-header">
+      <h1 class="logo">TETRIS</h1>
+    </header>
+
+    <main class="game-layout">
+      <!-- Левая панель -->
+      <aside class="panel panel-left">
+        <div class="info-block">
+          <span class="info-label">СЧЁТ</span>
+          <span class="info-value" id="score">0</span>
+        </div>
+        <div class="info-block">
+          <span class="info-label">РЕКОРД</span>
+          <span class="info-value" id="highscore">0</span>
+        </div>
+        <div class="info-block">
+          <span class="info-label">УРОВЕНЬ</span>
+          <span class="info-value" id="level">1</span>
+        </div>
+        <div class="info-block">
+          <span class="info-label">ЛИНИИ</span>
+          <span class="info-value" id="lines">0</span>
+        </div>
+      </aside>
+
+      <!-- Игровое поле -->
+      <section class="game-area">
+        <canvas id="gameCanvas" width="300" height="600"></canvas>
+
+        <!-- Оверлей паузы / Game Over -->
+        <div class="overlay" id="overlay">
+          <div class="overlay-content" id="overlayContent">
+            <p class="overlay-title" id="overlayTitle">ТЕТРИС</p>
+            <p class="overlay-sub" id="overlaySub">Нажмите Enter или кнопку ниже</p>
+            <p class="overlay-score hidden" id="overlayScore"></p>
+            <button class="btn-start" id="btnStart">НАЧАТЬ</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Правая панель -->
+      <aside class="panel panel-right">
+        <div class="info-block">
+          <span class="info-label">СЛЕДУЮЩАЯ</span>
+          <canvas id="nextCanvas" width="120" height="120"></canvas>
+        </div>
+
+        <div class="info-block hold-block">
+          <span class="info-label">HOLD <kbd>C</kbd></span>
+          <canvas id="holdCanvas" width="120" height="120"></canvas>
+        </div>
+
+        <div class="controls-hint">
+          <p class="hint-title">УПРАВЛЕНИЕ</p>
+          <ul>
+            <li><kbd>←</kbd><kbd>→</kbd> движение</li>
+            <li><kbd>↑</kbd> / <kbd>X</kbd> поворот</li>
+            <li><kbd>↓</kbd> мягкое падение</li>
+            <li><kbd>Space</kbd> сбросить</li>
+            <li><kbd>C</kbd> hold</li>
+            <li><kbd>P</kbd> / <kbd>Esc</kbd> пауза</li>
+          </ul>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script src="tetris.js"></script>
+</body>
+</html>
